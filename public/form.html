@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kreator CV - Szybkie CV 24h</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root { --primary: #2563eb; --bg: #f3f4f6; }
+* { box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; color: #1f2937; }
+.app-container { display: flex; flex-wrap: wrap; gap: 30px; max-width: 1300px; margin: 40px auto; padding: 0 20px; }
+.form-panel { flex: 1.2; min-width: 320px; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+.preview-panel { flex: 0.8; min-width: 320px; }
+.sticky-preview { position: sticky; top: 20px; }
+.field { margin-bottom: 15px; }
+label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.85rem; }
+input, textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-family: inherit; font-size: 1rem; }
+.btn { background: var(--primary); color: white; border: none; padding: 16px; border-radius: 8px; cursor: pointer; font-weight: 700; width: 100%; font-size: 1.1rem; }
+.btn:disabled { background: #9ca3af; }
+.preview-box { background: white; width: 100%; min-height: 842px; padding: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); word-wrap: break-word; font-size: 13px; color: #333; }
+@media (max-width: 1024px) { .app-container { flex-direction: column; } .sticky-preview { position: static; } }
+</style>
+</head>
+<body>
+<div class="app-container">
+    <div class="form-panel">
+        <h2 style="margin-top:0">Wprowadź dane</h2>
+        <form id="cvForm">
+            <div class="field"><label>Imię i Nazwisko</label><input type="text" id="name" placeholder="Jan Kowalski"></div>
+            <div class="field"><label>E-mail</label><input type="email" id="email" placeholder="jan@kowalski.pl"></div>
+            <div class="field"><label>Telefon</label><input type="text" id="phone" placeholder="+48 000 000 000"></div>
+            <div class="field"><label>Miejscowość</label><input type="text" id="city" placeholder="Warszawa"></div>
+            <div class="field"><label>O mnie</label><textarea id="summary" style="height:100px"></textarea></div>
+            <div class="field"><label>Doświadczenie</label><textarea id="experience" style="height:120px"></textarea></div>
+            <div class="field"><label>Wykształcenie</label><textarea id="education" style="height:80px"></textarea></div>
+            <div class="field"><label>Umiejętności</label><textarea id="languages" style="height:80px"></textarea></div>
+            <div class="field"><label>Kolor akcentu</label><input type="color" id="headingColor" value="#2563eb"></div>
+            <button type="button" class="btn" id="submitBtn" onclick="generatePDF()">POBIERZ CV (PDF)</button>
+            <p id="statusMsg" style="text-align:center; font-size:0.85rem; color:#6b7280; margin-top:10px"></p>
+        </form>
+    </div>
+    <div class="preview-panel">
+        <div class="sticky-preview">
+            <h3>Podgląd na żywo</h3>
+            <div id="livePreview" class="preview-box"></div>
+        </div>
+    </div>
+</div>
+<script src="form.js"></script>
+</body>
+</html>
